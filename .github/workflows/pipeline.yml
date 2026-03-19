@@ -1,0 +1,25 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Build Docker image
+      run: docker build -t devops-app .
+      
+    - name: Scan Docker image (basic)
+      run: echo "Simulating security scan..."
+
+    - name: Run container
+      run: |
+        docker run -d -p 8080:80 devops-app
+        sleep 5
+        curl localhost:8080
